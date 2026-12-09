@@ -47,4 +47,6 @@ Start it with `/aos-tutor` (Claude Code) or `$aos-tutor` (Codex), then say what 
 
 You can answer in your own words, ask for a hint, or say you want to move on. When you stop, the tutor summarises what you got wrong and which pages to review.
 
+**Model.** Use the most capable model your plan offers, with high reasoning effort (in both tools, `/model` lets you choose). Smaller or faster models make more mistakes, especially on memory models, locking contexts and kernel code, and follow the tutor's rules less reliably. With a weaker model, double-check every answer against the slides.
+
 **Update:** say `update aos-tutor`. **Uninstall:** delete the folder (`~/.claude/skills/aos-tutor` or `~/.agents/skills/aos-tutor`).
