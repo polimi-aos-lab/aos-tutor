@@ -50,3 +50,7 @@ You can answer in your own words, ask for a hint, or say you want to move on. Wh
 **Model.** Use the most capable model your plan offers, with high reasoning effort (in both tools, `/model` lets you choose). Smaller or faster models make more mistakes, especially on memory models, locking contexts and kernel code, and follow the tutor's rules less reliably. With a weaker model, double-check every answer against the slides.
 
 **Update:** say `update aos-tutor`. **Uninstall:** delete the folder (`~/.claude/skills/aos-tutor` or `~/.agents/skills/aos-tutor`).
+
+## License
+
+[CC BY-NC-SA 4.0](LICENSE) (Vittorio Zaccaria, Politecnico di Milano). The license covers `SKILL.md`, `references/` and the instructor's material in `corpus/`. The code in `corpus/examples/` remains the property of its authors, under the terms of the original repositories ([aos-miosix](https://github.com/polimi-aos-lab/aos-miosix), [aos-concurrency](https://github.com/polimi-aos-lab/aos-concurrency)).
