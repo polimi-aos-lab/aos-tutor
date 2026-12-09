@@ -148,3 +148,43 @@ Page numbers are those of the PDFs students download. After the dash: the slide 
 - `corpus/vm/04-the-physical-address-space.md` (pp. 26-29): Linux Memory Mechanics › The physical address space — The physical address space; Introduction; Kernel space use; User space use
 - `corpus/vm/05-zonal-page-allocation.md` (pp. 30-33): Linux Memory Mechanics › Zonal page allocation — Zonal page allocation; Introduction; Zones; Zonal buddy allocator
 - `corpus/vm/06-user-space-page-caching-page-cache.md` (pp. 34-42): Linux Memory Mechanics › User space page caching (Page cache) — User space page caching (Page cache); Introduction; Forward mapping (file to page); Reverse mapping (page to VMA); When page reclaim is needed; Basic idea (Corbato's clock); Algorithm; Working set; Refault distance
+
+## Lab 1 — Kernel development and debugging (`lab-1.pdf`)
+
+- `corpus/lab-1/01-overview.md` (pp. 1-5): Overview — Lab 1 — Kernel development and debugging; Overview; What you will build; Set up the environment; Set up the working module
+- `corpus/lab-1/02-part-a-a-module-and-its-parameters.md` (pp. 6-11): Part A — A module and its parameters — Part A — A module and its parameters; A1 · Task: build, load and remove the starter; A1 · Useful APIs; A1 · Checkpoint; A2 · Task: validate and update the parameter; A2 · Checkpoint
+- `corpus/lab-1/03-part-b-when-kernel-code-fails.md` (pp. 12-16): Part B — When kernel code fails — Part B — When kernel code fails; B · An error return is not an oops; B · Oops and panic; B1 · Task: read an oops report; B1 · Checkpoint
+- `corpus/lab-1/04-part-c-the-kernel-under-gdb.md` (pp. 17-30): Part C — The kernel under GDB — Part C — The kernel under GDB; C · Where GDB attaches; C · Useful GDB commands; C1 · Task: stop the system call that loads your module; C1 · Task: inspect the caller and its arguments; C1 · Checkpoint; C2 · Task: from the syscall to your init and back; C2 · Checkpoint; C3 · Task: stop a timer callback before it runs; C3 · Checkpoint; C4 · Optional task: find the list bug after the panic; C4 · Post-fault GDB session; C4 · Checkpoint; Browser frontend: graphical debugging
+- `corpus/lab-1/05-wrap-up.md` (pp. 31-33): Wrap-up — Wrap-up; Done when; Further reading
+
+## Lab 2 — System-wide tracing (`lab-2.pdf`)
+
+- `corpus/lab-2/01-overview.md` (pp. 1-5): Overview — Lab 2 — System-wide tracing; Overview; What you will build; Set up the guest; Tracepoints, events and buffers
+- `corpus/lab-2/02-part-a-syscall-events.md` (pp. 6-10): Part A — Syscall events — Part A — Syscall events; A1 · Task: trace the file syscalls of cat; A1 · Useful tracefs files; A1 · Record only the workload; A1 · Checkpoint
+- `corpus/lab-2/03-part-b-function-graph.md` (pp. 11-14): Part B — Function graph — Part B — Function graph; B1 · Task: the call tree of do_sendfile; B1 · Useful tracefs files; B1 · Checkpoint
+- `corpus/lab-2/04-part-c-recording-with-perf.md` (pp. 15-19): Part C — Recording with perf — Part C — Recording with perf; Record now, inspect afterwards; C1 · Task: record, list, aggregate; C1 · Useful perf options; C1 · Checkpoint
+- `corpus/lab-2/05-wrap-up.md` (pp. 20-21): Wrap-up — Wrap-up; Done when
+
+## Lab 3 — Locking and lockless reads (`lab-3.pdf`)
+
+- `corpus/lab-3/01-overview.md` (pp. 1-5): Overview — Lab 3 — Locking and lockless reads; Overview; What you will build; Set up QEMU with four vCPUs; Set up the working copy
+- `corpus/lab-3/02-warm-up-atomics.md` (pp. 6-9): Warm-up — atomics — Warm-up — atomics; W · Task: run the counter demo; W · Checkpoint; W · Optional: look at the generated code
+- `corpus/lab-3/03-checkpoint-0-the-unsafe-list.md` (pp. 10-14): Checkpoint 0 — The unsafe list — Checkpoint 0 — The unsafe list; C0 · The shared list; C0 · Read the scaffold; C0 · Parameters and output; C0 · Checkpoint
+- `corpus/lab-3/04-task-1-spinlock.md` (pp. 15-17): Task 1 — Spinlock — Task 1 — Spinlock; T1 · Task: protect the list with one lock; T1 · Checkpoint
+- `corpus/lab-3/05-task-2-rcu.md` (pp. 18-25): Task 2 — RCU — Task 2 — RCU; T2 · Idea: copy, publish, reclaim; T2 · Task: lockless readers, copy-publish-reclaim writer; • change the label to variant=rcu .; T2 · Useful APIs; The callback is module code. rcu_barrier() returns after every RCU callback queued so far has run: without it, a; T2 · Inside list_replace_rcu; T2 · Checkpoint
+- `corpus/lab-3/06-wrap-up.md` (pp. 26-28): Wrap-up — Wrap-up; Compare the variants; Done when
+
+## Lab 4 — Kernel allocation and userspace (`lab-4.pdf`)
+
+- `corpus/lab-4/01-overview.md` (pp. 1-4): Overview — Lab 4 — Kernel allocation and userspace; Overview; What you will build; Set up the module
+- `corpus/lab-4/02-part-a-kernel-pages-and-objects.md` (pp. 5-10): Part A — Kernel pages and objects — Part A — Kernel pages and objects; A1 · Task: four pages, two allocators; A1 · Useful APIs; A1 · Checkpoint; A2 · Task: a slab cache with a constructor; A2 · Checkpoint
+- `corpus/lab-4/03-part-b-crossing-the-userspace-boundary.md` (pp. 11-17): Part B — Crossing the userspace boundary — Part B — Crossing the userspace boundary; B1 · Task: a procfs endpoint; B1 · Specification of receive and send; B1 · Checkpoint; B2 · Task: a copy that runs into an inaccessible page; B2 · Build and run; B2 · Checkpoint
+- `corpus/lab-4/04-wrap-up.md` (pp. 18-19): Wrap-up — Wrap-up; Done when
+
+## Lab 5 — Writing a UART driver for Linux (`lab-5.pdf`)
+
+- `corpus/lab-5/01-overview.md` (pp. 1-5): Overview — Lab 5 — Writing a UART driver for Linux; Overview; What you will build; The driver we are going to build; Set up the module and COM2
+- `corpus/lab-5/02-part-a-polled-transmit.md` (pp. 6-12): Part A — Polled transmit — Part A — Polled transmit; The 16550 UART; The 16550 registers; A1 · Task: claim the ports, register the device; A2 · Task: a polled write; A · Checkpoint; A · Questions
+- `corpus/lab-5/03-part-b-interrupt-driven-receive.md` (pp. 13-18): Part B — Interrupt-driven receive — Part B — Interrupt-driven receive; Driver architecture; B1 · Task: an interrupt handler; B2 · Task: a blocking read; B · Checkpoint; B · Questions
+- `corpus/lab-5/04-part-c-use-the-driver.md` (pp. 19-21): Part C — Use the driver — Part C — Use the driver; C · Task: profile the driver, export the profile; C · Checkpoint
+- `corpus/lab-5/05-wrap-up.md` (pp. 22-24): Wrap-up — Wrap-up; Done when; Linkography

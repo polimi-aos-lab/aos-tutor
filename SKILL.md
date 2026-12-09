@@ -40,7 +40,7 @@ For anything outside these slides, say that the tutor does not cover it.
 3. Run the mode:
    - **quiz**: multiple choice, true/false with justification, short open questions. See `references/quiz.md`.
    - **litmus**: which outcomes a small concurrent program allows under SC, TSO, PSO or with kernel primitives. See `references/litmus.md`.
-   - **code**: find the concurrency bug in a short snippet (Linux kernel, C++ threads, embedded drivers) and fix it. See `references/code.md`.
+   - **code**: find the bug in a short snippet (Linux kernel and kernel modules, C++ threads, Miosix drivers) and fix it, or write a small module or driver function from a specification and get it reviewed. See `references/code.md`.
    - **explain**: explain a slide or concept, then check understanding with one question.
 4. When the student stops, summarise: topics covered, mistakes, pages to review.
 
