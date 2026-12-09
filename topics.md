@@ -88,33 +88,6 @@ Page numbers are those of the PDFs students download. After the dash: the slide 
 - `corpus/kvm/07-xen-paravirtualization.md` (pp. 30-32): Virtualization › Xen Paravirtualization — Xen Paravirtualization; Introduction; The Xen hypervisor
 - `corpus/kvm/08-introduction.md` (pp. 33-35): Containerization › Introduction — Containerization; Introduction; Namespaces
 
-## slides.mcs-intro (`slides.mcs-intro.pdf`)
-
-- `corpus/mcs-intro/01-goals-of-an-operating-system.md` (pp. 1-7): Pre-introduction on OSes › Goals of an operating system — slides.mcs-intro; Pre-introduction on OSes; Goals of an operating system; Resource Management; Isolation and protection; Portability of applications; Extensibility
-- `corpus/mcs-intro/02-general-taxonomy.md` (pp. 8-18): Pre-introduction on OSes › General taxonomy — General taxonomy; Introduction; Monolithic; Figure 1: width: 200px; Monolithic with modules; Microkernel; ARM CMSIS / ZEPHYR; Autosar; Unikernels; VIRTUALISATION AND MCS
-- `corpus/mcs-intro/03-preface-on-safety-critical-systems.md` (pp. 19-24): Overview › Preface on safety critical systems — Overview; Preface on safety critical systems; Safety vs security; Reliability; Diagnostic Coverage; PFH
-- `corpus/mcs-intro/04-on-virtualisation-and-mixed-criticality.md` (pp. 25-41): Overview › On virtualisation and mixed-criticality — On virtualisation and mixed-criticality; Mixed safety critical system; Current challenges in industrial systems; Why; Automotive; Federated architecture; IMA; ARINC Overview; Medical/devices; Challenges (opportunities?); 𝜎(∑ 𝑔𝑖 𝑜 + ℎ) ≥ ∑ 𝜎(𝑔𝑖 ) + 𝜎(ℎ); Solutions; VIRTUALISATION AND MCS
-- `corpus/mcs-intro/05-definition-of-a-virtual-machine.md` (pp. 42-44): General virtualisation concepts › Definition of a virtual machine — General virtualisation concepts; Definition of a virtual machine; Goals of a virtual machine
-- `corpus/mcs-intro/06-terminology.md` (pp. 45-47): General virtualisation concepts › Terminology — Terminology; Taxonomy; Instruction sensitivity
-- `corpus/mcs-intro/07-popek-and-goldberg-theorem.md` (pp. 48-50): General virtualisation concepts › Popek and Goldberg Theorem — Popek and Goldberg Theorem; Hardware vs software virtualization; VIRTUALISATION AND MCS
-- `corpus/mcs-intro/08-general-idea.md` (pp. 51-54): Isolation properties › General idea — Isolation properties; General idea; Temporal isolation; “Cinque et al. - 2024 - Temporal assessment in virtualised safety critical systems, p.4”
-- `corpus/mcs-intro/09-example.md` (pp. 55-61): Isolation properties › Example — Example; Spatial isolation; Fault isolation; VIRTUALISATION AND MCS; Hardware support; Main difference with respect to general purpose virtualisation: Embedded CPUs do not support virtual to physical
-- `corpus/mcs-intro/10-cpu.md` (pp. 62-65): Hardware support › CPU — CPU; Goals of hardware virtualisation; Virtualisation patterns
-- `corpus/mcs-intro/11-devices.md` (pp. 66-76): Hardware support › Devices — Devices; Full emulation; Paravirtualisation; Passthrough; Security issues; General solution - IOMMU; Embedded solution - IOMPU (or SMPU or XMPU…); Driver domains; A peek into hardware virtualisation for real-time MCS; VIRTUALISATION AND MCS > HARDWARE SUPPORT
-- `corpus/mcs-intro/12-overview.md` (pp. 77-81): Examples › Overview — Examples; Overview; Exception levels; Privilege levels
-- `corpus/mcs-intro/13-microarchitecture-virtualisation.md` (pp. 82-91): Examples › Microarchitecture virtualisation — Microarchitecture virtualisation; Trap and emulate; Generic interrupt controller; Conventional interrupt management; Virtual interrupts; Simple delegation (one shot); “You cannot prioritize IRQs nor generate virtual interrupts out of the blue. For this, you should use GIC virtualisation (see next)”; Interrupt injection; Lifecycle
-- `corpus/mcs-intro/14-r-profile.md` (pp. 92-98): Examples › R Profile — R Profile; Cortex-R in the wild; Functional block diagram; Safety Critical Configurations; “†: It is not triple core redundancy.”; 2 stage MPU
-- `corpus/mcs-intro/15-a-profile.md` (pp. 99-102): Examples › A Profile — A Profile; Two stage memory translation; Page directory trees
-- `corpus/mcs-intro/16-device-virtualisation.md` (pp. 103-105): Examples › Device virtualisation — Device virtualisation; Recall: passthrough support; ARM SMMU Architecture
-- `corpus/mcs-intro/17-risc-v.md` (pp. 106-109): Examples › RISC-V — RISC-V; Virtualisation extension; PMP, SPMP and other; Interrupt virtualisation
-
-## slides.mcs-taxonomy (`slides.mcs-taxonomy.pdf`)
-
-- `corpus/mcs-taxonomy/01-separation-kernels.md` (pp. 1-7): Taxonomy › Separation kernels — slides.mcs-taxonomy; Taxonomy; • Separation kernels; Separation kernels; Definition; Origins; Real world
-- `corpus/mcs-taxonomy/02-open-source.md` (pp. 8-26): Taxonomy › Open Source — Open Source; Xen; Dom0-less; ‣ The hypervisor starts each domain automatically; Cache Coloring; On real-time performance; Basic scheduler API; Schedulers; NULL; ARINC 653; RTDS; Jailhouse; Introduction; • It does not perform any kind of scheduling, and simply provides static partitioning, directly allocating hardware; Demo; SeL4 CAmkES VMM; BAO
-- `corpus/mcs-taxonomy/03-proprietary.md` (pp. 27-30): Taxonomy › Proprietary — Proprietary; XTRATUM Hypervisor; WindRiver Helix; Many others
-- `corpus/mcs-taxonomy/04-lightweight-virtualisation.md` (pp. 31-34): Taxonomy › Lightweight virtualisation — Lightweight virtualisation; RT-CASE: Real-Time Containers for Mixed-Criticality Systems; Comparisons; Arm-based Mixed-Criticality Systems
-
 ## Processes (`slides.proc.pdf`)
 
 - `corpus/proc/01-introduction.md` (pp. 1-8): Tasks in Linux › Introduction — Processes; Tasks in Linux; Introduction; The task concept; Internal structures; Memory map; Task state; Data structures
