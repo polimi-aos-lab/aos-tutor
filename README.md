@@ -32,6 +32,19 @@ Install the AOS Tutor skill (Advanced Operating Systems, Politecnico di Milano).
 
 ## Use
 
-Start it with `/aos-tutor` (Claude Code) or `$aos-tutor` (Codex), then say what you want to study: a topic, a slide deck, a lab or a past exam paper. For example: `/aos-tutor I want to review RCU`.
+Start it with `/aos-tutor` (Claude Code) or `$aos-tutor` (Codex), then say what you want to study: a topic, a slide deck, a lab or a past exam paper. Some examples (in Codex, write `$aos-tutor` instead of `/aos-tutor`):
+
+```text
+/aos-tutor I want to review RCU
+/aos-tutor ask me questions on the I/O slides, one at a time
+/aos-tutor explain the difference between TSO and PSO, then check that I understood
+/aos-tutor I keep confusing tasklets and workqueues
+/aos-tutor show me some kernel code with a concurrency bug and let me find it
+/aos-tutor give me a small Linux module to write, like the ones in lab 5, and review my code
+/aos-tutor let's work on the February 2026 paper, exercise by exercise
+/aos-tutor ripassiamo lo scheduling di Linux, in italiano
+```
+
+You can answer in your own words, ask for a hint, or say you want to move on. When you stop, the tutor summarises what you got wrong and which pages to review.
 
 **Update:** say `update aos-tutor`. **Uninstall:** delete the folder (`~/.claude/skills/aos-tutor` or `~/.agents/skills/aos-tutor`).
