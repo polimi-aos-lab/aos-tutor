@@ -188,3 +188,189 @@ Page numbers are those of the PDFs students download. After the dash: the slide 
 - `corpus/lab-5/03-part-b-interrupt-driven-receive.md` (pp. 13-18): Part B — Interrupt-driven receive — Part B — Interrupt-driven receive; Driver architecture; B1 · Task: an interrupt handler; B2 · Task: a blocking read; B · Checkpoint; B · Questions
 - `corpus/lab-5/04-part-c-use-the-driver.md` (pp. 19-21): Part C — Use the driver — Part C — Use the driver; C · Task: profile the driver, export the profile; C · Checkpoint
 - `corpus/lab-5/05-wrap-up.md` (pp. 22-24): Wrap-up — Wrap-up; Done when; Linkography
+
+## 20220101a (`20220101a.pdf`)
+
+- `corpus/20220101a/01-solution.md` (pp. 1-3): Solution — 20220101a; Solution; Exercise 3 — Scheduling (Points 7)
+
+## 20220101b (`20220101b.pdf`)
+
+- `corpus/20220101b/01-24-template-typename-t-std-list-t-syncpoint-t-getdata.md` (pp. 1-2): 24   template <typename T> std::list<T> SyncPoint<T>::getData() { — 20220101b; 24   template <typename T> std::list<T> SyncPoint<T>::getData() {
+
+## 20220101b2 (`20220101b2.pdf`)
+
+- `corpus/20220101b2/01-5-volatile-unsigned-char-g.md` (pp. 1-3): 5         volatile unsigned char G; — 20220101b2; 5         volatile unsigned char G;; 60         break;
+
+## 20220101b3 (`20220101b3.pdf`)
+
+- `corpus/20220101b3/01-6-define-pwm-g-pwm-base-0x9.md` (pp. 1-3): 6    #define PWM_G PWM_BASE + 0x9 — 20220101b3; 6    #define PWM_G PWM_BASE + 0x9; 61       return IRQ_HANDLED;
+
+## 20220112a (`20220112a.pdf`)
+
+- `corpus/20220112a/01-open-and-closed-questions-points-15.md` (pp. 1-3): Open and closed questions (Points 15) — 20220112a; Open and closed questions (Points 15); The main disadvantage of SJF is the risk of starvation for long tasks. Indeed, in the schedule of this exercise,
+
+## 20220112b (`20220112b.pdf`)
+
+- `corpus/20220112b/01-25-f-update-1.md` (pp. 1-2): 25       f.update(-1); — 20220112b; 25       f.update(-1);
+
+## 20220201a (`20220201a.pdf`)
+
+- `corpus/20220201a/01-open-and-closed-questions-points-15.md` (pp. 1-3): Open and closed questions (Points 15) — 20220201a; Open and closed questions (Points 15); • The number of preemptions is
+
+## 20220201b (`20220201b.pdf`)
+
+- `corpus/20220201b/01-solution.md` (pp. 1-2): Solution — 20220201b; Solution
+
+## 20220610a (`20220610a.pdf`)
+
+- `corpus/20220610a/01-open-and-closed-questions-points-15.md` (pp. 1-2): Open and closed questions (Points 15) — 20220610a; Open and closed questions (Points 15)
+
+## 20220610b (`20220610b.pdf`)
+
+- `corpus/20220610b/01-4-include-linux-spinlock-h.md` (pp. 1-3): 4    #include <linux/spinlock.h> — 20220610b; 4    #include <linux/spinlock.h>; 59
+
+## 20220708a (`20220708a.pdf`)
+
+- `corpus/20220708a/01-task-arrival-time-ai-completion-time-ci-turnaround-time-zi.md` (pp. 1-2): Task    Arrival time (Ai )   Completion time (Ci )   Turnaround time (Zi ) — 20220708a; Task    Arrival time (Ai )   Completion time (Ci )   Turnaround time (Zi )
+
+## 20220708b (`20220708b.pdf`)
+
+- `corpus/20220708b/01-solution.md` (pp. 1-3): Solution — 20220708b; Solution; 16       T get() const { return var; }
+
+## 20220908a (`20220908a.pdf`)
+
+- `corpus/20220908a/01-1-1-1-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-2.md` (pp. 1-2): 1 1 1 1 1 1 1 1 1 1 2                           1 1 1 1 1 1 1 1 1 1 2 — 20220908a; 1 1 1 1 1 1 1 1 1 1 2                           1 1 1 1 1 1 1 1 1 1 2
+
+## 20220908b (`20220908b.pdf`)
+
+- `corpus/20220908b/01-14.md` (pp. 1-3): 14            // — 20220908b; 14            //; 25        }
+
+## 20230112a (`20230112a.pdf`)
+
+- `corpus/20230112a/01-popek-and-goldberg-theorem-for-any-conventional-computer-a-v.md` (pp. 1-3): • POPEK AND GOLDBERG THEOREM For any conventional computer, a virtual machine monitor may be built — 20230112a; • POPEK AND GOLDBERG THEOREM For any conventional computer, a virtual machine monitor may be built; Solution
+
+## 20230112b (`20230112b.pdf`)
+
+- `corpus/20230112b/01-question-1-1-points-4.md` (pp. 1-2): Question 1.1 (Points 4) — 20230112b; Question 1.1 (Points 4)
+
+## 20230130a (`20230130a.pdf`)
+
+- `corpus/20230130a/01-1-void-release-task-struct-task-struct-p.md` (pp. 1-4): 1    void release_task(struct task_struct *p) { — 20230130a; 1    void release_task(struct task_struct *p) {; 3. LRUVEC / PFRA; – If a task in the kernel explicitly blocks (which results in a call to schedule()) (planned process switch).
+
+## 20230130b (`20230130b.pdf`)
+
+- `corpus/20230130b/01-16-size-t-result-size-copy-to-user-buf-buffer-min-1024-size.md` (pp. 1-2): 16       size_t result = size - copy_to_user(buf, &buffer, min(1024, size)); — 20230130b; 16       size_t result = size - copy_to_user(buf, &buffer, min(1024, size));
+
+## 20230622a (`20230622a.pdf`)
+
+- `corpus/20230622a/01-0-3-5.md` (pp. 1-2): 0                                       3                                       5 — 20230622a; 0                                       3                                       5
+
+## 20230622b (`20230622b.pdf`)
+
+- `corpus/20230622b/01-solution.md` (pp. 1-3): Solution — 20230622b; Solution; 55     }
+
+## 20230710a (`20230710a.pdf`)
+
+- `corpus/20230710a/01-0-3-5.md` (pp. 1-2): 0                                       3                                       5 — 20230710a; 0                                       3                                       5
+
+## 20230710b (`20230710b.pdf`)
+
+- `corpus/20230710b/01-17-static-task-struct-t-null.md` (pp. 1-2): 17   static task_struct *t = NULL; — 20230710b; 17   static task_struct *t = NULL;
+
+## 20230831a (`20230831a.pdf`)
+
+- `corpus/20230831a/01-a-as-semiconductor-technology-advances-and-allows-for-more-t.md` (pp. 1-4): A: As semiconductor technology advances and allows for more transistors to be integrated onto a single — 20230831a; A: As semiconductor technology advances and allows for more transistors to be integrated onto a single; mapping is implemented through find_get_page(addrsp, offset)) which either finds or allocates a new; 3 ) Round Robin (RR) t=2
+
+## 20230831b (`20230831b.pdf`)
+
+- `corpus/20230831b/01-8.md` (pp. 1-4): 8 — 20230831b; 8; 10   #define GPIOA_PORT_OFFSET 0x01; 65   }
+
+## 20240115a (`20240115a.pdf`)
+
+- `corpus/20240115a/01-2-bottom-halves-discuss-the-commonalities-and-differences-be.md` (pp. 1-3): 2. Bottom halves. Discuss the commonalities and differences between a tasklet and a workqueue. Linux’s — 20240115a; 2. Bottom halves. Discuss the commonalities and differences between a tasklet and a workqueue. Linux’s; Solution
+
+## 20240115b (`20240115b.pdf`)
+
+- `corpus/20240115b/01-solution.md` (pp. 1-3): Solution — 20240115b; Solution; 8    void waitForRandomMilliseconds(int min, int max) {
+
+## 20240209a (`20240209a.pdf`)
+
+- `corpus/20240209a/01-6-for-which-platforms-is-the-advanced-configuration-and-powe.md` (pp. 1-4): 6. For which platforms is the Advanced Configuration and Power Interface (ACPI) standard mainly used? — 20240209a; 6. For which platforms is the Advanced Configuration and Power Interface (ACPI) standard mainly used?; 1   preempt_disable(); // Disable preemption.; Question 3.3 (Points 3)
+
+## 20240209b (`20240209b.pdf`)
+
+- `corpus/20240209b/01-solution.md` (pp. 1-3): Solution — 20240209b; Solution; 43   }
+
+## 20240611a (`20240611a.pdf`)
+
+- `corpus/20240611a/01-solution.md` (pp. 1-3): Solution — 20240611a; Solution; Question 3.4 (Points 2)
+
+## 20240611b (`20240611b.pdf`)
+
+- `corpus/20240611b/01-1-struct-work-struct.md` (pp. 1-3): 1    struct work_struct { — 20240611b; 1    struct work_struct {; 40     vfs_write(file, buf, strlen(buf), &file->f_pos);
+
+## 20240722a (`20240722a.pdf`)
+
+- `corpus/20240722a/01-solution.md` (pp. 1-3): Solution — 20240722a; Solution; Question 3.4 (Points 2)
+
+## 20240722b (`20240722b.pdf`)
+
+- `corpus/20240722b/01-9-static-struct-timer-list-custom-timer.md` (pp. 1-4): 9    static struct timer_list custom_timer; — 20240722b; 9    static struct timer_list custom_timer;; 12; 67       iounmap(gpioa_base);
+
+## 20250113a (`20250113a.pdf`)
+
+- `corpus/20250113a/01-question-1-2-points-5.md` (pp. 1-7): Question 1.2 (Points 5) — 20250113a; Question 1.2 (Points 5); 4   if(gone_to_sleep) wake(...); // wake up worker; Question 1.4 (Points 2); _end = .;; Current (wrong)                                                         Fixed; ^
+
+## 20250113b (`20250113b.pdf`)
+
+- `corpus/20250113b/01-question-1-2-points-3.md` (pp. 1-4): Question 1.2 (Points 3) — 20250113b; Question 1.2 (Points 3); 6    #include "linux/wait.h"; 61   }
+
+## 20250130a (`20250130a.pdf`)
+
+- `corpus/20250130a/01-list-add-rcu-ctx-clist-cancel-list.md` (pp. 1-5): list_add_rcu(&ctx->clist, &cancel_list); — 20250130a; list_add_rcu(&ctx->clist, &cancel_list);; ┌──────────┐                                                       ┌──────────┐; Solution
+
+## 20250130b (`20250130b.pdf`)
+
+- `corpus/20250130b/01-return-0.md` (pp. 1-8): return 0; — 20250130b; return 0;; }; 45       ktime_t now = ktime_get_real();; 100; 155   int hmac_sha1_sync(const u8 *key, size_t key_len, const u8 *data,; 210       int hotp_value;; 265           if (c == ' ' || c == '\t' || c == '\n') {
+
+## 20250609a (`20250609a.pdf`)
+
+- `corpus/20250609a/01-if-the-read-once-request-status-macro-is-not-used-in-the-whi.md` (pp. 1-4): If the (READ_ONCE(request_status)) macro is not used in the (while) loop condition, what is a common — 20250609a; If the (READ_ONCE(request_status)) macro is not used in the (while) loop condition, what is a common; ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─; • The constructor shall initialize the peripheral so as to receive interrupts whenever packets are received.
+
+## 20250609b (`20250609b.pdf`)
+
+- `corpus/20250609b/01-solution.md` (pp. 1-4): Solution — 20250609b; Solution; 4        */; 59
+
+## 20250709a (`20250709a.pdf`)
+
+- `corpus/20250709a/01-solution.md` (pp. 1-4): Solution — 20250709a; Solution; 13; 1    template<typename T, unsigned int size>
+
+## 20250709b (`20250709b.pdf`)
+
+- `corpus/20250709b/01-11.md` (pp. 1-5): 11 — 20250709b; 11; 8    #include <linux/uaccess.h>   // For set_fs, get_fs; 63       outb(0x0B, UART_PORT_BASE + UART_MCR); // IRQs enabled, RTS/DSR set; 118       rx_buffer = kmalloc(RX_BUFFER_SIZE, GFP_KERNEL);
+
+## 20250829a (`20250829a.pdf`)
+
+- `corpus/20250829a/01-10-oldbuf-runtime-buffer.md` (pp. 1-4): 10              oldbuf = runtime->buffer; — 20250829a; 10              oldbuf = runtime->buffer;; Solution; 1    int main(int argc, char *argv[]) {
+
+## 20250829b (`20250829b.pdf`)
+
+- `corpus/20250829b/01-1.md` (pp. 1-6): 1 — 20250829b; 1; Solution; 55       iowrite8(PUF_GET_USERKEY, hw_base + PUF_CONTROL_REG_OFFSET);; 110       base64_decode(base64_buf, count, keycode, &keycode_size);; 165       printk(KERN_INFO "PUF driver unloaded\n");
+
+## 20260113a (`20260113a.pdf`)
+
+- `corpus/20260113a/01-1-general-purpose-operating-systems-and-the-linux-kernel.md` (pp. 1-3): 1. General purpose operating systems and the Linux kernel — 1.1. Selected topics in operating systems (points 5); Some serial devices expect raw data to be packaged in some form. In particular, HDLC (High-Level Data Link Control) devices expect the; 1.3. Virtualisation (points 3)
+- `corpus/20260113a/02-2-embedded-and-micro-controller-programming.md` (pp. 4-4): 2. Embedded and micro-controller programming — 1.4. General question (points 2)
+
+## 20260113b (`20260113b.pdf`)
+
+- `corpus/20260113b/01-1-linux-kernel-api.md` (pp. 1-2): 1. Linux Kernel API — 1.1. Initialisation (points 3); 1.3. Device read (points 2)
+
+## 20260204a (`20260204a.pdf`)
+
+- `corpus/20260204a/01-1-general-purpose-operating-systems-and-the-linux-kernel.md` (pp. 1-3): 1. General purpose operating systems and the Linux kernel — 1.1. Selected topics in operating systems (points 5); 1.2. Concurrency (points 5); 1.3. IO (points 3)
+- `corpus/20260204a/02-2-embedded-and-micro-controller-programming.md` (pp. 4-5): 2. Embedded and micro-controller programming — 2.1. ADAS (points 7); if(result) brake();               //Takes 1ms
+
+## 20260204b (`20260204b.pdf`)
+
+- `corpus/20260204b/01-1-linux-kernel-api.md` (pp. 1-3): 1. Linux Kernel API — 1.1. Timer Jitter Measurement Module; static int major;; major = register_chrdev(0, DEVICE_NAME, &stats_fops);
