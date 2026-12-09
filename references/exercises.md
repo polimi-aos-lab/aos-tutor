@@ -56,7 +56,7 @@ Ask the student to answer allowed/forbidden for each model and to justify it: an
 - **TSO**: each CPU has a private FIFO store buffer. Stores reach memory in program order. A load reads its own buffered store to the same address if there is one, otherwise memory; it never sees another CPU's buffer. Effect: a load may pass an earlier store to a different address.
 - **PSO** (teaching model): like TSO, and in addition stores to different addresses may become visible out of order. Stores to the same address stay coherent.
 - **Kernel primitives** (`slides.th.pdf` pp. 76-81): `READ_ONCE`/`WRITE_ONCE` control the compiler only and give no ordering between threads. `smp_store_release` orders earlier accesses before the store; `smp_load_acquire` orders later accesses after the load. When the acquire reads the released value, everything before the release happens before everything after the acquire. A full fence orders earlier accesses before later ones.
-- **C++ atomics** (used in `corpus/aos-concurrency/`; details beyond the material): `std::atomic` operations default to sequential consistency; `memory_order_release` on a store and `memory_order_acquire` on a load have the same meaning as the kernel release/acquire pair above.
+- **C++ atomics** (used in `corpus/examples/aos-concurrency/`; details beyond the material): `std::atomic` operations default to sequential consistency; `memory_order_release` on a store and `memory_order_acquire` on a load have the same meaning as the kernel release/acquire pair above.
 
 ### Reference results from the slides
 
@@ -110,7 +110,7 @@ The semaphore slide (p. 19) declares it with `DECLARE_MUTEX`, a macro of old ker
 
 Beyond the slides, if the student already masters the above: `kmalloc(..., GFP_KERNEL)` may sleep, so it is a sleeping call under a spinlock (`GFP_ATOMIC` does not sleep).
 
-### C++ threads (`corpus/aos-concurrency/`)
+### C++ threads (`corpus/examples/aos-concurrency/`)
 
 Reference code: the "Userspace concurrency course examples" of the public repo `aos-concurrency` (threads, race condition, mutex, synchronized queue, the bad producer/consumer, reactor, thread pool, active object in `common`). Read the example before building a snippet on it, and cite it by directory, for example `aos-concurrency/04-racecondition`. The C++ language basics are in the "C++ programming tutorial examples".
 
@@ -154,7 +154,7 @@ APIs in the labs: `module_init`/`module_exit`, `module_param`, `MODULE_LICENSE`,
 
 Modules are also written, not only read. Give a short specification in the style of a lab task (what the module exposes, which contexts call it, what must be safe), for example "a procfs file that stores the last integer written to it and returns it on read" or "the `.read` of a char driver that sleeps until the interrupt handler has put a byte in the fifo". Ask for one function or a small module of at most about 40 lines. Review it against the table above and the lab's API pages: error paths, user copies, sleeping in atomic context, locking against the interrupt handler, init and exit order. Point to the lab page that shows the expected pattern.
 
-### Embedded and Miosix (`corpus/aos-miosix/`)
+### Embedded and Miosix (`corpus/examples/aos-miosix/`)
 
 Reference code: the public repo `aos-miosix`: linker script and boot code (ARM and RISC-V), then one SPI driver in successive versions: polling, interrupt, DMA, and its integration with the virtual filesystem and a userspace program. Read the example before building a snippet on it and cite it by directory, for example `aos-miosix/03-driver-interrupt`. Past exam papers ("Embedded and micro-controller programming") show the exam style for this part.
 
