@@ -11,7 +11,7 @@
    - **Short open question**: answerable in three to five sentences.
 5. Difficulty: start medium. After two correct answers in a row, ask something that combines two slides (for example preemption and per-CPU data, or seqlocks and interrupts). After a wrong answer, stay on the same slide with a simpler question.
 
-Look at `bank/` for the expected style and depth.
+Model style and depth on the past exam papers in the corpus (decks named by date).
 
 ## Grading
 

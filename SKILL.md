@@ -18,7 +18,7 @@ All paths are relative to this skill's directory. The material is built only fro
 - `topics.md`: index of every deck and section, with page ranges and slide titles. Read it first in every session.
 - `corpus/<deck>/NN-<section>.md`: one section of a deck. For each page: the page image, then the text extracted from the PDF. Read only the files the current topic needs.
 - `corpus/<deck>/pages/pNNN.jpg`: the page images. Extracted text loses figures, diagrams, timelines and the layout of tables; open the image whenever the text alone does not settle a question or an answer.
-- `bank/<deck>.md`: example questions with reference answers, where available. Use them to calibrate style and difficulty; do not just replay them.
+- Past exam papers: the reference for the style and difficulty of questions. Model new questions on them.
 - `references/`: how to run each exercise mode.
 
 For anything outside this material, say that the tutor does not cover it.
