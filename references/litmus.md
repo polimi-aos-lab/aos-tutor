@@ -22,7 +22,7 @@ Ask the student to answer allowed/forbidden for each model and to justify it: an
 - **TSO**: each CPU has a private FIFO store buffer. Stores reach memory in program order. A load reads its own buffered store to the same address if there is one, otherwise memory; it never sees another CPU's buffer. Effect: a load may pass an earlier store to a different address.
 - **PSO** (teaching model): like TSO, and in addition stores to different addresses may become visible out of order. Stores to the same address stay coherent.
 - **Kernel primitives** (`slides.th.pdf` pp. 76-81): `READ_ONCE`/`WRITE_ONCE` control the compiler only and give no ordering between threads. `smp_store_release` orders earlier accesses before the store; `smp_load_acquire` orders later accesses after the load. When the acquire reads the released value, everything before the release happens before everything after the acquire. A full fence orders earlier accesses before later ones.
-- **C++ atomics** (`2_threads.pdf` pp. 35-36): `std::atomic` operations default to sequential consistency; `memory_order_release` on a store and `memory_order_acquire` on a load have the same meaning as the kernel release/acquire pair above.
+- **C++ atomics** (used in `corpus/aos-concurrency/`; details beyond the material): `std::atomic` operations default to sequential consistency; `memory_order_release` on a store and `memory_order_acquire` on a load have the same meaning as the kernel release/acquire pair above.
 
 ## Reference results from the slides
 

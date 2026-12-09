@@ -1,43 +1,7 @@
 # Topics covered
 
-Built from the slide PDFs of AOS 2026-2027; do not edit by hand.
+Built from the published material of AOS 2026-2027; do not edit by hand.
 Page numbers are those of the PDFs students download. After the dash: the slide titles of each file.
-
-## Part 2: Introduction (`0_introduction.pdf`)
-
-- `corpus/0_introduction/01-introduction.md` (pp. 1-4): Introduction — Part 2: Introduction; Introduction; Contribution to the following course ELOs; End of the introduction
-
-## Introduction to C++ (`1_cpp.pdf`)
-
-- `corpus/1_cpp/01-introduction-to-c.md` (pp. 1-10): Introduction to C++ — Introduction to C++; Before we begin: large software projects in C/C++; Large software projects in C/C++; Hello world in C++; Namespaces
-- `corpus/1_cpp/02-function-overloading.md` (pp. 11-20): Function overloading — Function overloading; String type; References; Heap memory allocation; Exceptions; Lambda functions; Object-oriented programming; Towards classes; Classes
-- `corpus/1_cpp/03-getter-and-setter-methods.md` (pp. 21-30): Getter and setter methods — Getter and setter methods; Constructors; Default constructors and initializer lists; The other three: destructors; The other three: copy constructors and operator=; More object-oriented programming: inheritance
-- `corpus/1_cpp/04-more-object-oriented-programming-polymorphism.md` (pp. 31-40): More object-oriented programming: polymorphism — More object-oriented programming: polymorphism; Inheritance and polymorphism; Just because you can doesn’t mean you should; Templates: introduction; The C++ standard template library (STL); STL containers: list; STL containers: vector; STL containers: map; STL containers: smart pointers
-- `corpus/1_cpp/05-write-your-own-template-functions.md` (pp. 41-42): Write your own template functions — Write your own template functions; Write your own template classes
-
-## Multi-threaded programming in C++ (`2_threads.pdf`)
-
-- `corpus/2_threads/01-outline.md` (pp. 1-10): Outline — Multi-threaded programming in C++; Outline; Multi-threaded programming; Introducing threads; Threads; Threads in C++; Thread examples
-- `corpus/2_threads/02-joining-threads.md` (pp. 11-20): Joining threads — Joining threads; Sharing variables; Race conditions; Possible executions; Mutex; Mutual exclusion; How does a mutex work?
-- `corpus/2_threads/03-mutex-pitfalls-deadlocks.md` (pp. 21-30): Mutex pitfalls: deadlocks — Mutex pitfalls: deadlocks; RAII approach to mutex locking; unique_lock example; Mutex pitfalls: more deadlocks; Recursive mutexes; Mutex pitfalls: even more deadlocks; Deadlock-avoidance algorithms; Even more mutex pitfalls
-- `corpus/2_threads/04-even-more-mutex-pitfalls.md` (pp. 31-40): Even more mutex pitfalls — Even more mutex pitfalls; Reader-writer locks; Reader-writer lock example; Atomics; Condition variables; Condition variable example; Outline
-- `corpus/2_threads/05-design-patterns.md` (pp. 41-50): Design patterns — Design patterns; Producer/consumer; Producer/consumer pitfalls; Active object
-- `corpus/2_threads/06-active-object.md` (pp. 51-60): Active object — Active object; Reactor; Thread pool; Outline; Sequential vs. parallel programming
-- `corpus/2_threads/07-sequential-vs-parallel-programming.md` (pp. 61-63): Sequential vs. parallel programming — Sequential vs. parallel programming
-
-## Embedded and real-time operating systems (`3_embedded_and_rt_os_v3.pdf`)
-
-- `corpus/3_embedded_and_rt_os_v3/01-embedded-and-real-time-oses.md` (pp. 1-10): Embedded and real-time OSes — Embedded and real-time operating systems; Embedded and real-time OSes; Hardware choice: microcontroller; Operating system choice: Miosix; Outline; Memory management and boot; What the hardware provides; How to use our memory map; Linker script
-- `corpus/3_embedded_and_rt_os_v3/02-writing-a-linker-script-for-c.md` (pp. 11-20): Writing a linker script for C++ — Writing a linker script for C++; Booting an embedded OS; Booting a kernel written in C/C++; Assembly boot code for C++; Memory management in Miosix; Miosix without userspace (unikernel); Miosix with userspace (fluid kernel); Processes without virtual memory
-- `corpus/3_embedded_and_rt_os_v3/03-memory-protection-without-virtual-mem.md` (pp. 21-30): Memory protection without virtual mem — Memory protection without virtual mem; Outline; Memory mapped I/O; Memory mapped I/O in C and C++; Bit manipulation; Numeric bit fields; Concurrency in memory mapped I/O
-- `corpus/3_embedded_and_rt_os_v3/04-an-introduction-to-interrupts.md` (pp. 31-40): An introduction to interrupts — An introduction to interrupts; Concurrency with interrupts; Concurrency and the kernel; Outline; Writing device drivers
-- `corpus/3_embedded_and_rt_os_v3/05-serial-peripheral-interface.md` (pp. 41-50): Serial Peripheral Interface — Serial Peripheral Interface; SPI datasheet; Polling driver; Interrupt driver SpiDriver.h; Interrupt driver
-- `corpus/3_embedded_and_rt_os_v3/06-interrupt-driver.md` (pp. 51-60): Interrupt driver — Interrupt driver; DMA driver; DMA; Outline; Drivers and the virtual filesystem; The Miosix virtual filesystem
-- `corpus/3_embedded_and_rt_os_v3/07-example-with-our-spi-driver.md` (pp. 61-61): Example with our SPI driver — Example with our SPI driver
-
-## Exercises (`4_exercises.pdf`)
-
-- `corpus/4_exercises/01-linker-script-and-boot-from-exam-23dec2016.md` (pp. 1-5): Linker script and boot (from exam 23dec2016) — Exercises; Linker script and boot (from exam 23dec2016); System-level concurrency (from exam 15jul2021); Miosix device drivers (from exam 18dec2015); Linux device drivers (part B from exam 31aug2023)
 
 ## Course introduction (`slides.admin.pdf`)
 
@@ -347,3 +311,49 @@ Page numbers are those of the PDFs students download. After the dash: the slide 
 ## 20260204b (`20260204b.pdf`)
 
 - `corpus/20260204b/01-1-linux-kernel-api.md` (pp. 1-3): 1. Linux Kernel API — 1.1. Timer Jitter Measurement Module; static int major;; major = register_chrdev(0, DEVICE_NAME, &stats_fops);
+
+## Code examples: aos-miosix (https://github.com/polimi-aos-lab/aos-miosix.git)
+
+- `corpus/aos-miosix/01-01-linker-boot-arm.md`: 01-linker-boot/ARM — boot_stage_0.s, boot_stage_1.cpp, linker.ld, registers.h
+- `corpus/aos-miosix/02-01-linker-boot-risc-v.md`: 01-linker-boot/RISC-V — asminit-aos.s
+- `corpus/aos-miosix/03-02-driver-polling.md`: 02-driver-polling — main.cpp, spi3polling.cpp, spi3polling.h
+- `corpus/aos-miosix/04-03-driver-interrupt.md`: 03-driver-interrupt — main.cpp, spi3irq.cpp, spi3irq.h
+- `corpus/aos-miosix/05-04-driver-dma.md`: 04-driver-dma — main.cpp, spi3dma.cpp, spi3dma.h
+- `corpus/aos-miosix/06-05-driver-vfs.md`: 05-driver-vfs — main.cpp, spi3dma.cpp, spi3dma.h
+- `corpus/aos-miosix/07-06-driver-vfs-userspace.md`: 06-driver-vfs-userspace — main.cpp, spi3dma.cpp, spi3dma.h
+- `corpus/aos-miosix/08-06-driver-vfs-userspace-userspace-program.md`: 06-driver-vfs-userspace/userspace_program — main.c
+
+## Code examples: aos-concurrency (https://github.com/polimi-aos-lab/aos-concurrency.git)
+
+- `corpus/aos-concurrency/01-c-programming-tutorial-examples-01-splitcompilation.md`: C++ programming tutorial examples/01-splitcompilation — point.c, main.c, point.c, point.h
+- `corpus/aos-concurrency/02-c-programming-tutorial-examples-02-hello.md`: C++ programming tutorial examples/02-hello — main.cpp
+- `corpus/aos-concurrency/03-c-programming-tutorial-examples-03-namespace.md`: C++ programming tutorial examples/03-namespace — main.cpp
+- `corpus/aos-concurrency/04-c-programming-tutorial-examples-04-overload.md`: C++ programming tutorial examples/04-overload — main.cpp
+- `corpus/aos-concurrency/05-c-programming-tutorial-examples-05-string.md`: C++ programming tutorial examples/05-string — main.cpp
+- `corpus/aos-concurrency/06-c-programming-tutorial-examples-06-constref.md`: C++ programming tutorial examples/06-constref — main.cpp
+- `corpus/aos-concurrency/07-c-programming-tutorial-examples-07-new.md`: C++ programming tutorial examples/07-new — main.cpp
+- `corpus/aos-concurrency/08-c-programming-tutorial-examples-08-exception.md`: C++ programming tutorial examples/08-exception — main.cpp
+- `corpus/aos-concurrency/09-c-programming-tutorial-examples-09-lambda.md`: C++ programming tutorial examples/09-lambda — main.cpp
+- `corpus/aos-concurrency/10-c-programming-tutorial-examples-10-class.md`: C++ programming tutorial examples/10-class — main.cpp, point.cpp, point.h
+- `corpus/aos-concurrency/11-c-programming-tutorial-examples-11-destructor.md`: C++ programming tutorial examples/11-destructor — foo.h, main.cpp
+- `corpus/aos-concurrency/12-c-programming-tutorial-examples-12-copy.md`: C++ programming tutorial examples/12-copy — main.cpp
+- `corpus/aos-concurrency/13-c-programming-tutorial-examples-13-inheritance.md`: C++ programming tutorial examples/13-inheritance — main.cpp, point.cpp, point.h
+- `corpus/aos-concurrency/14-c-programming-tutorial-examples-14-polymorphism.md`: C++ programming tutorial examples/14-polymorphism — main.cpp, point.cpp, point.h
+- `corpus/aos-concurrency/15-c-programming-tutorial-examples-15-list.md`: C++ programming tutorial examples/15-list — main.cpp, point.cpp, point.h
+- `corpus/aos-concurrency/16-c-programming-tutorial-examples-16-vector.md`: C++ programming tutorial examples/16-vector — main.cpp
+- `corpus/aos-concurrency/17-c-programming-tutorial-examples-17-map.md`: C++ programming tutorial examples/17-map — main.cpp
+- `corpus/aos-concurrency/18-c-programming-tutorial-examples-18-smartpointer.md`: C++ programming tutorial examples/18-smartpointer — main.cpp, point.cpp, point.h
+- `corpus/aos-concurrency/19-c-programming-tutorial-examples-19-templatefun.md`: C++ programming tutorial examples/19-templatefun — main.cpp
+- `corpus/aos-concurrency/20-c-programming-tutorial-examples-20-templateclass.md`: C++ programming tutorial examples/20-templateclass — main.cpp
+- `corpus/aos-concurrency/21-userspace-concurrency-course-examples-01-thread.md`: Userspace concurrency course examples/01-thread — main.cpp
+- `corpus/aos-concurrency/22-userspace-concurrency-course-examples-02-thread.md`: Userspace concurrency course examples/02-thread — main.cpp
+- `corpus/aos-concurrency/23-userspace-concurrency-course-examples-03-thread.md`: Userspace concurrency course examples/03-thread — main.cpp
+- `corpus/aos-concurrency/24-userspace-concurrency-course-examples-04-racecondition.md`: Userspace concurrency course examples/04-racecondition — main.cpp
+- `corpus/aos-concurrency/25-userspace-concurrency-course-examples-05-mutex.md`: Userspace concurrency course examples/05-mutex — main.cpp
+- `corpus/aos-concurrency/26-userspace-concurrency-course-examples-06-synchronizedqueue.md`: Userspace concurrency course examples/06-synchronizedqueue — main.cpp
+- `corpus/aos-concurrency/27-userspace-concurrency-course-examples-07-producerconsumer-ba.md`: Userspace concurrency course examples/07-producerconsumer-bad — main.cpp, synchronized_queue_bad.h
+- `corpus/aos-concurrency/28-userspace-concurrency-course-examples-08-funcbind.md`: Userspace concurrency course examples/08-funcbind — main.cpp
+- `corpus/aos-concurrency/29-userspace-concurrency-course-examples-09-reactor.md`: Userspace concurrency course examples/09-reactor — main.cpp
+- `corpus/aos-concurrency/30-userspace-concurrency-course-examples-10-threadpool.md`: Userspace concurrency course examples/10-threadpool — main.cpp
+- `corpus/aos-concurrency/31-userspace-concurrency-course-examples-11-parallelization.md`: Userspace concurrency course examples/11-parallelization — main.cpp
+- `corpus/aos-concurrency/32-userspace-concurrency-course-examples-common.md`: Userspace concurrency course examples/common — active_object.cpp, active_object.h, reactor.cpp, reactor.h, synchronized_queue.h, thread_pool.cpp, thread_pool.h

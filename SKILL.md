@@ -13,7 +13,7 @@ At the start of each session, state this in one sentence before anything else.
 
 ## Material
 
-All paths are relative to this skill's directory. The material is built only from PDFs that students download: the slides (`slides.*.pdf` and the numbered decks), the lab handouts (`lab-N.pdf`) and the past exam papers (decks named by date, such as `20260204a`, part a or b).
+All paths are relative to this skill's directory. The material is built only from what students already have: our slides (`slides.*.pdf`), the lab handouts (`lab-N.pdf`), the past exam papers (decks named by date, such as `20260204a`, part a or b) and the public example repositories of the C++ and embedded part (`aos-concurrency`, `aos-miosix`, as source code). For C++ threads and Miosix there are no slides in the corpus: ground those topics in the example code and in the past papers, and cite the example directory.
 
 - `topics.md`: index of every deck and section, with page ranges and slide titles. Read it first in every session.
 - `corpus/<deck>/NN-<section>.md`: one section of a deck. For each page: the page image, then the text extracted from the PDF. Read only the files the current topic needs.

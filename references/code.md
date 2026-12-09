@@ -32,23 +32,24 @@ The semaphore slide (p. 19) declares it with `DECLARE_MUTEX`, a macro of old ker
 
 Beyond the slides, if the student already masters the above: `kmalloc(..., GFP_KERNEL)` may sleep, so it is a sleeping call under a spinlock (`GFP_ATOMIC` does not sleep).
 
-## C++ threads (`2_threads.pdf`)
+## C++ threads (`corpus/aos-concurrency/`)
 
-APIs in the slides: `std::thread`, `join`, `std::mutex` (`lock`, `try_lock`, `unlock`), `std::unique_lock`, `std::recursive_mutex`, `std::scoped_lock`, `std::shared_mutex` with `std::shared_lock`, `std::atomic` (`load`, `store`, `++`, `--`, `compare_exchange_weak`, `memory_order_acquire`/`memory_order_release`), `std::condition_variable` (`wait`, `wait_for`, `notify_one`, `notify_all`), `this_thread::sleep_for`.
+Reference code: the "Userspace concurrency course examples" of the public repo `aos-concurrency` (threads, race condition, mutex, synchronized queue, the bad producer/consumer, reactor, thread pool, active object in `common`). Read the example before building a snippet on it, and cite it by directory, for example `aos-concurrency/04-racecondition`. The C++ language basics are in the "C++ programming tutorial examples".
 
-| Bug | What goes wrong | Fix | Pages |
+APIs used there: `std::thread`, `join`, `std::mutex`, `std::unique_lock`, `std::condition_variable` (`wait`, `notify_one`, `notify_all`), `std::atomic`, `this_thread::sleep_for`. `std::recursive_mutex`, `std::scoped_lock` and `std::shared_mutex` are standard C++ but not in the examples: label them "beyond the examples".
+
+| Bug | What goes wrong | Fix | Example |
 |---|---|---|---|
-| Shared counter updated with `++`/`--` from two threads | Lost updates: `++` is load, add, store | Mutex or `std::atomic` | 12-14, 18 |
-| Thread object destroyed without `join` | The whole process terminates | `join` (or detach) | 11 |
-| Early `return` between `lock()` and `unlock()` | The mutex stays locked: next caller deadlocks | `unique_lock` (RAII) | 21, 23-24 |
-| Code that may throw between `lock()` and `unlock()` | Same, through the exception | `unique_lock` (RAII) | 22-24 |
-| A function holding a mutex calls another that locks the same mutex | The thread blocks on itself | `recursive_mutex`, or refactor | 25-26 |
-| Two mutexes locked in opposite orders | Deadlock | One order, or `scoped_lock` with both | 27-28 |
-| One code path touches the shared variable without the mutex | Race | Protect every access | 29 |
-| Slow work (`cout`, sleep) inside the critical section | Loss of concurrency | Copy the value under the lock, work on the copy | 30, 32 |
-| Shared variable read after the lock's scope ends | Race | Copy it inside the critical section | 31-32 |
-| `i = i + 1` on a `std::atomic<int>` | Not one atomic read-modify-write | `i++` or a `compare_exchange` loop | 35 |
-| Consumer polling an empty queue in a loop | Correct but burns CPU and power | `condition_variable` wait | 46-48 |
+| Shared counter updated with `++`/`--` from two threads | Lost updates: `++` is load, add, store | Mutex or `std::atomic` | 04-racecondition, 05-mutex |
+| Thread object destroyed without `join` | The whole process terminates | `join` (or detach) | 01–03-thread |
+| Early `return` or exception between `lock()` and `unlock()` | The mutex stays locked: next caller deadlocks | `unique_lock` (RAII) | 05-mutex |
+| Two mutexes locked in opposite orders | Deadlock | One global order | — |
+| A function holding a mutex calls another that locks the same mutex | The thread blocks on itself | Refactor (or `recursive_mutex`, beyond the examples) | — |
+| One code path touches the shared variable without the mutex | Race | Protect every access | 05-mutex |
+| Slow work (`cout`, sleep) inside the critical section, or the shared value read after the lock is released | Loss of concurrency, or a race | Copy the value under the lock, work on the copy | — |
+| `i = i + 1` on a `std::atomic<int>` | Not one atomic read-modify-write | `i++` or a `compare_exchange` loop | — |
+| Condition variable waited on with `if` instead of `while`, or notified without the shared state changed under the mutex | Spurious or lost wakeups | `while (!cond) cv.wait(lck)`; update state under the mutex | common/synchronized_queue.h, 06-synchronizedqueue |
+| Consumer polling an empty queue in a loop | Correct but burns CPU and power | Condition variable wait | 07-producerconsumer-bad |
 
 ## Linux kernel modules (`lab-1.pdf` … `lab-5.pdf`, `slides.io.pdf`)
 
@@ -75,16 +76,20 @@ APIs in the labs: `module_init`/`module_exit`, `module_param`, `MODULE_LICENSE`,
 
 Modules are also written, not only read. Give a short specification in the style of a lab task (what the module exposes, which contexts call it, what must be safe), for example "a procfs file that stores the last integer written to it and returns it on read" or "the `.read` of a char driver that sleeps until the interrupt handler has put a byte in the fifo". Ask for one function or a small module of at most about 40 lines. Review it against the table above and the lab's API pages: error paths, user copies, sleeping in atomic context, locking against the interrupt handler, init and exit order. Point to the lab page that shows the expected pattern.
 
-## Embedded and Miosix (`3_embedded_and_rt_os_v3.pdf`)
+## Embedded and Miosix (`corpus/aos-miosix/`)
 
-APIs in the slides: `GlobalIrqLock` (normal code), `FastGlobalLockFromIrq` (inside an ISR), `IRQregisterIrq`/`IRQunregisterIrq`, `Thread::IRQgetCurrentThread`, `IRQwakeup`, `Thread::IRQglobalIrqUnlockAndWait`, the C++ threading API in kernel space, memory-mapped peripheral registers.
+Reference code: the public repo `aos-miosix`: linker script and boot code (ARM and RISC-V), then one SPI driver in successive versions: polling, interrupt, DMA, and its integration with the virtual filesystem and a userspace program. Read the example before building a snippet on it and cite it by directory, for example `aos-miosix/03-driver-interrupt`. Past exam papers ("Embedded and micro-controller programming") show the exam style for this part.
 
-| Bug | What goes wrong | Fix | Pages |
+APIs used there: `GlobalIrqLock` (normal code), `FastGlobalLockFromIrq` (inside an ISR), `IRQregisterIrq`, `Thread::IRQgetCurrentThread`, `IRQwakeup`, `Thread::IRQglobalIrqUnlockAndWait`, `std::mutex`, memory-mapped peripheral registers (`SPI3->CR1`, `SR`, `DR`, …).
+
+| Bug | What goes wrong | Fix | Example |
 |---|---|---|---|
-| Variable shared between an ISR and normal code, accessed without disabling interrupts | Race: the ISR runs between any two instructions | `GlobalIrqLock` in normal code, `FastGlobalLockFromIrq` in the ISR | 34, 36 |
-| ISR that blocks (takes a mutex, waits) | ISRs run to completion; blocking deadlocks the kernel | Never block in an ISR; wake a waiting thread instead | 31, 34, 38 |
-| Clearing an `rc_w1` status bit with read-modify-write | Can clear other flags set in the meantime | Write 1 only to the bits to clear | 29-30 |
-| Driver `send` callable by several threads without a mutex | Interleaved transfers | Mutex around the transfer | 45 |
+| Variable shared between an ISR and normal code, accessed without disabling interrupts | Race: the ISR runs between any two instructions | `GlobalIrqLock` in normal code, `FastGlobalLockFromIrq` in the ISR | 03-driver-interrupt |
+| ISR that blocks (takes a mutex, waits) | ISRs run to completion; blocking deadlocks the kernel | Never block in an ISR; wake the waiting thread | 03-driver-interrupt |
+| Thread waits for the ISR with a plain flag and no `IRQglobalIrqUnlockAndWait` loop | Busy waiting, or a lost wakeup between check and sleep | Save the waiting thread, loop on `IRQglobalIrqUnlockAndWait` | 03-driver-interrupt, 04-driver-dma |
+| Clearing a read-clear-write-1 status bit with read-modify-write | Can clear other flags set in the meantime | Write 1 only to the bits to clear | — |
+| Driver `send` callable by several threads without a mutex | Interleaved transfers | Mutex around the transfer | 02-driver-polling |
+| DMA buffer reused or freed before the transfer completes | Corrupted data | Wait for completion before returning | 04-driver-dma |
 
 ## Grading
 
