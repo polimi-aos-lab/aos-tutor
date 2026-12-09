@@ -47,4 +47,4 @@ Progress lives in `aos-tutor-progress.md` in the current working directory, neve
 
 ## Update
 
-When the student says "update aos-tutor", run `git -C <this skill's directory> pull --ff-only` and report the new commit. Claude Code and Codex reload changed skills automatically; if the update does not show up, restart the session.
+When the student says "update aos-tutor", run `git -C <this skill's directory> pull --ff-only` and report the new commit. If the update does not show up, restart the session.
