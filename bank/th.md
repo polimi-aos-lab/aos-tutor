@@ -4,7 +4,7 @@ Models of style and difficulty for the tutor. Each item gives the type, the slid
 
 ## 1. Per-CPU data and migration (open)
 
-Source: `corpus/th/01-sources-of-concurrency.md › When preemption is unsafe > Atomic context`
+Source: `slides.th.pdf` p. 10 (Atomic context)
 
 **Q.** A task saves `p = smp_processor_id()` on CPU0, writes `tux[p]`, is preempted, resumes on CPU1 and reads `tux[p]`. Using the saved index fixes the mismatch of the two calls. Why is the code still wrong, and what is the right fix?
 
@@ -12,7 +12,7 @@ Source: `corpus/th/01-sources-of-concurrency.md › When preemption is unsafe > 
 
 ## 2. Nested interrupts and preempt_count (multiple choice)
 
-Source: `corpus/th/01-sources-of-concurrency.md › When preemption is unsafe > Ensuring atomic context`
+Source: `slides.th.pdf` p. 11 (Ensuring atomic context)
 
 **Q.** Process A is in the kernel; interrupt I0 arrives and I1 nests inside I0. I1 returns. With kernel preemption enabled, can the scheduler now switch to process B?
 
@@ -25,7 +25,7 @@ Source: `corpus/th/01-sources-of-concurrency.md › When preemption is unsafe > 
 
 ## 3. PREEMPT_RT (true/false)
 
-Source: `corpus/th/01-sources-of-concurrency.md › Real-time preemption (PREEMPT_RT)`
+Source: `slides.th.pdf` pp. 13-15 (Real-time preemption)
 
 **Q.** "In a kernel with PREEMPT_RT, a critical section protected by a spinlock can be preempted." True or false, and why?
 
@@ -33,7 +33,7 @@ Source: `corpus/th/01-sources-of-concurrency.md › Real-time preemption (PREEMP
 
 ## 4. Spinlock shared with an interrupt handler (open)
 
-Source: `corpus/th/02-locking.md › Deadlocks and interrupt handlers`
+Source: `slides.th.pdf` p. 21 (IRQ variants), p. 29 (Deadlocks and interrupt handlers)
 
 **Q.** A driver takes `spin_lock(&l)` in process context, and its interrupt handler takes the same lock. What can happen on one CPU, and how do you fix it?
 
@@ -41,7 +41,7 @@ Source: `corpus/th/02-locking.md › Deadlocks and interrupt handlers`
 
 ## 5. Deadlock through an interrupt on another CPU (open)
 
-Source: `corpus/th/02-locking.md › Deadlocks and interrupt handlers`
+Source: `slides.th.pdf` p. 30 (Deadlocks and interrupt handlers)
 
 **Q.** CPU0 takes `red` with interrupts disabled, then requests `blue`. CPU1 holds `blue` in process context with interrupts enabled; an interrupt on CPU1 requests `red`. Is there a deadlock? What must change?
 
@@ -49,7 +49,7 @@ Source: `corpus/th/02-locking.md › Deadlocks and interrupt handlers`
 
 ## 6. Readers and writers (multiple choice)
 
-Source: `corpus/th/02-locking.md › Locking > Introduction`, `› Seqlocks`
+Source: `slides.th.pdf` p. 18 (Locking introduction), p. 24 (Readwrite locks), p. 25 (Seqlocks)
 
 **Q.** Data is read very often by many CPUs and written rarely, and the writer must never wait for readers. Which mechanism fits?
 
@@ -62,7 +62,7 @@ Source: `corpus/th/02-locking.md › Locking > Introduction`, `› Seqlocks`
 
 ## 7. jiffies_64 (open)
 
-Source: `corpus/th/02-locking.md › Spinning locks > Seqlocks`
+Source: `slides.th.pdf` p. 26 (Seqlocks)
 
 **Q.** Why does `get_jiffies_64()` read `jiffies_64` inside a seqlock retry loop instead of simply returning it?
 
@@ -70,7 +70,7 @@ Source: `corpus/th/02-locking.md › Spinning locks > Seqlocks`
 
 ## 8. Cache ping pong and MCS (open)
 
-Source: `corpus/th/03-locking-spinning-locks-cache-aware-spinlocks.md` (figures)
+Source: `slides.th.pdf` pp. 32-44 (cache ping pong, MCS, queued spinlocks; mostly figures)
 
 **Q.** Why does a compare-and-swap spinlock scale badly with many waiters, even though their attempts fail? How does an MCS lock avoid this?
 
@@ -78,7 +78,7 @@ Source: `corpus/th/03-locking-spinning-locks-cache-aware-spinlocks.md` (figures)
 
 ## 9. ABA (open)
 
-Source: `corpus/th/04-lock-free-primitives-and-basic-problems.md › Atomics > CAS - ABA problem`
+Source: `slides.th.pdf` pp. 50-51 (CAS - ABA problem)
 
 **Q.** In the lock-free stack of the slides, `pop` reads `curh = s->top` and `nexth = curh->next`, then calls `try_cmpxchg(&s->top, &curh, nexth)` and finally `kfree(curh)`. Give an interleaving with three threads that corrupts the stack.
 
@@ -86,7 +86,7 @@ Source: `corpus/th/04-lock-free-primitives-and-basic-problems.md › Atomics > C
 
 ## 10. RCU writer (open)
 
-Source: `corpus/th/05-lock-free-read-copy-update.md › Examples`, `› Mechanics`
+Source: `slides.th.pdf` p. 58 (Mechanics), p. 59 (Examples)
 
 **Q.** In `release_task()`, why is `synchronize_rcu()` called before `kfree(p)`? And why is `tasklist_lock` still taken if RCU is "lock-free"?
 
@@ -94,7 +94,7 @@ Source: `corpus/th/05-lock-free-read-copy-update.md › Examples`, `› Mechanic
 
 ## 11. Store buffering (litmus)
 
-Source: `corpus/th/06-memory-consistency-models-hardware-models.md › Total Store Order` (figure `fig-th-12-3.png`), `corpus/th/07-memory-consistency-models-taming-the-hardware.md › Fences`
+Source: `slides.th.pdf` p. 66-67 (Total Store Order; the test is a figure on p. 67), p. 73 (Fences)
 
 **Q.** T1: `x ← 1; y → r1`. T2: `y ← 1; x → r2`. Is `r1 = 0, r2 = 0` allowed under SC? Under TSO? What changes with a fence between store and load in both threads?
 
@@ -102,7 +102,7 @@ Source: `corpus/th/06-memory-consistency-models-hardware-models.md › Total Sto
 
 ## 12. Message passing (litmus)
 
-Source: `corpus/th/06-memory-consistency-models-hardware-models.md › Partial Store Order` (figure `fig-th-12-6.png`), `corpus/th/08-memory-consistency-models-taming-the-hardware-linux-kernel-support.md › Synchronisation > Acquire/release`
+Source: `slides.th.pdf` pp. 68-69 (Partial Store Order; the test is a figure on p. 69), p. 80 (Acquire/release)
 
 **Q.** T1: `x ← 1; y ← 1`. T2: `y → r1; x → r2`. Which of SC, TSO and PSO allow `r1 = 1, r2 = 0`? How do you forbid it with kernel primitives?
 
@@ -110,7 +110,7 @@ Source: `corpus/th/06-memory-consistency-models-hardware-models.md › Partial S
 
 ## 13. A lock that is not a lock (open)
 
-Source: `corpus/th/07-memory-consistency-models-taming-the-hardware.md › Definition of data race`
+Source: `slides.th.pdf` p. 71 (Definition of data race)
 
 **Q.** A lock acquires M with a CAS loop and releases it with a plain store `M = 0`. Thread 1 writes x inside the critical section; thread 2 then acquires M and reads x. Why can thread 2 read the old x on a PSO machine?
 
@@ -118,7 +118,7 @@ Source: `corpus/th/07-memory-consistency-models-taming-the-hardware.md › Defin
 
 ## 14. READ_ONCE (true/false)
 
-Source: `corpus/th/08-memory-consistency-models-taming-the-hardware-linux-kernel-support.md › Preventing fancy compiler optimizations`
+Source: `slides.th.pdf` p. 78 (Preventing fancy compiler optimizations)
 
 **Q.** "Replacing `while (a > 0)` with `while (READ_ONCE(a) > 0)` makes the loop see the other thread's writes and also orders them with the other thread's earlier writes." True or false?
 
@@ -126,7 +126,7 @@ Source: `corpus/th/08-memory-consistency-models-taming-the-hardware-linux-kernel
 
 ## 15. Store-release on two architectures (open)
 
-Source: `corpus/th/08-memory-consistency-models-taming-the-hardware-linux-kernel-support.md › Synchronisation > Store release implementation` (figure `handout.th-20241010.excalidraw.png`)
+Source: `slides.th.pdf` p. 81 (Store release implementation, a figure)
 
 **Q.** `__smp_store_release` is `RISCV_FENCE(rw,w); WRITE_ONCE(*p, v)` on RISC-V but `barrier(); WRITE_ONCE(*p, v)` on x86. Why does x86 not need a hardware fence?
 
@@ -134,7 +134,7 @@ Source: `corpus/th/08-memory-consistency-models-taming-the-hardware-linux-kernel
 
 ## 16. Publishing a structure (kernel code)
 
-Source: `corpus/th/08-memory-consistency-models-taming-the-hardware-linux-kernel-support.md › Synchronisation > Acquire/release`
+Source: `slides.th.pdf` p. 80 (Acquire/release)
 
 **Q.** Process context on CPU0 runs the writer, CPU1 runs the reader. Is this correct?
 

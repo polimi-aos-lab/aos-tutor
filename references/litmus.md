@@ -1,6 +1,6 @@
 # Litmus mode
 
-A litmus test is a small concurrent program plus one final outcome; the question is whether a memory model allows that outcome (`corpus/th/06-memory-consistency-models-hardware-models.md`).
+A litmus test is a small concurrent program plus one final outcome; the question is whether a memory model allows that outcome (`slides.th.pdf` pp. 60-69; the tests themselves are figures, so open the page images).
 
 ## Presenting a test
 
@@ -21,7 +21,8 @@ Ask the student to answer allowed/forbidden for each model and to justify it: an
 - **SC**: one total order of all memory operations that respects each thread's program order; every load reads the latest store before it in that order. To decide, enumerate the interleavings.
 - **TSO**: each CPU has a private FIFO store buffer. Stores reach memory in program order. A load reads its own buffered store to the same address if there is one, otherwise memory; it never sees another CPU's buffer. Effect: a load may pass an earlier store to a different address.
 - **PSO** (teaching model): like TSO, and in addition stores to different addresses may become visible out of order. Stores to the same address stay coherent.
-- **Kernel primitives** (`corpus/th/08-...linux-kernel-support.md`): `READ_ONCE`/`WRITE_ONCE` control the compiler only and give no ordering between threads. `smp_store_release` orders earlier accesses before the store; `smp_load_acquire` orders later accesses after the load. When the acquire reads the released value, everything before the release happens before everything after the acquire. A full fence orders earlier accesses before later ones.
+- **Kernel primitives** (`slides.th.pdf` pp. 76-81): `READ_ONCE`/`WRITE_ONCE` control the compiler only and give no ordering between threads. `smp_store_release` orders earlier accesses before the store; `smp_load_acquire` orders later accesses after the load. When the acquire reads the released value, everything before the release happens before everything after the acquire. A full fence orders earlier accesses before later ones.
+- **C++ atomics** (`2_threads.pdf` pp. 35-36): `std::atomic` operations default to sequential consistency; `memory_order_release` on a store and `memory_order_acquire` on a load have the same meaning as the kernel release/acquire pair above.
 
 ## Reference results from the slides
 
