@@ -7,6 +7,8 @@ An unofficial study tutor for Advanced Operating Systems (Politecnico di Milano)
 >
 > **Unofficial and unsupported.** Its answers come from a language model and **may be wrong**, even when they sound confident. The slides, the assigned readings and the lectures are the reference; the syllabus defines the exam. The kinds of exercise it proposes do not reflect the structure or content of the exam.
 >
+> **Model.** Use the most capable model you have access to, with high reasoning effort (most harnesses have a `/model` command). Smaller or faster models make more mistakes, especially on memory models, locking contexts and kernel code, and follow the tutor's rules less reliably. With a weaker model, double-check every answer against the slides.
+>
 > It has been tried only with Claude Code and Codex CLI. Other command-line harnesses that support Agent Skills should work, but you are on your own. The web and mobile chat apps (claude.ai, ChatGPT) cannot install it.
 
 ## Install
@@ -48,8 +50,6 @@ Start it the way your harness invokes skills: `/aos-tutor` in Claude Code, `$aos
 ```
 
 You can answer in your own words, ask for a hint, or say you want to move on. When you stop, the tutor summarises what you got wrong and which pages to review.
-
-**Model.** Use the most capable model you have access to, with high reasoning effort (most harnesses have a `/model` command). Smaller or faster models make more mistakes, especially on memory models, locking contexts and kernel code, and follow the tutor's rules less reliably. With a weaker model, double-check every answer against the slides.
 
 **Update:** say `update aos-tutor`. **Uninstall:** delete the `aos-tutor` folder from your harness's skills directory.
 
