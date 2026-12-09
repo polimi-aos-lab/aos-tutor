@@ -1,0 +1,37 @@
+# AOS Tutor
+
+An unofficial study tutor for Advanced Operating Systems (Politecnico di Milano), packaged as a skill for **Claude Code** and **Codex**. It works on the published course material (slides, lab handouts, past exam papers, example code) and helps you practise with questions, exercises and explanations.
+
+> [!WARNING]
+> **Experimental.** This tutor is being tested. Its content, behaviour and installation may change or disappear at any time, without notice.
+>
+> **Unofficial and unsupported.** Its answers come from a language model and **may be wrong**, even when they sound confident. The slides, the assigned readings and the lectures are the reference; the syllabus defines the exam. The kinds of exercise it proposes do not reflect the structure or content of the exam.
+>
+> Only Claude Code and Codex are supported. Other tools may work, but you are on your own.
+
+## Install
+
+Paste this prompt into Claude Code or Codex. The tool will ask permission to run `git` and write outside your working folder: allow it.
+
+```text
+Install the AOS Tutor skill (Advanced Operating Systems, Politecnico di Milano).
+
+1. Source: https://github.com/polimi-aos-lab/aos-tutor (public git repo, SKILL.md at
+   the repo root). Install nothing else and from no other source.
+2. Destination, depending on which harness you are:
+   - Claude Code: ~/.claude/skills/aos-tutor
+   - Codex:       ~/.agents/skills/aos-tutor
+   If the destination is already a clone of that repo, run `git pull` there instead.
+   If it exists and is anything else, stop and ask me.
+3. Clone with `git clone --depth 1`. If git is missing, tell me and stop.
+4. Check that <destination>/SKILL.md exists and its frontmatter says `name: aos-tutor`.
+   Do not run any script from the repository.
+5. Tell me where it is installed, how to start it (/aos-tutor in Claude Code,
+   $aos-tutor in Codex), how to update it, and show me the Disclaimer section of SKILL.md.
+```
+
+## Use
+
+Start it with `/aos-tutor` (Claude Code) or `$aos-tutor` (Codex), then say what you want to study: a topic, a slide deck, a lab or a past exam paper. For example: `/aos-tutor I want to review RCU`.
+
+**Update:** say `update aos-tutor`. **Uninstall:** delete the folder (`~/.claude/skills/aos-tutor` or `~/.agents/skills/aos-tutor`).
