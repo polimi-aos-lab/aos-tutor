@@ -1,17 +1,17 @@
 # AOS Tutor
 
-An unofficial study tutor for Advanced Operating Systems (Politecnico di Milano), packaged as a skill for **Claude Code** and **Codex**. It works on the published course material (slides, lab handouts, past exam papers, example code) and helps you practise with questions, exercises and explanations.
+An unofficial study tutor for Advanced Operating Systems (Politecnico di Milano), packaged as a skill for the command-line tools **Claude Code** and **Codex CLI**, running on your own computer. It works on the published course material (slides, lab handouts, past exam papers, example code) and helps you practise with questions, exercises and explanations.
 
 > [!WARNING]
 > **Experimental.** This tutor is being tested. Its content, behaviour and installation may change or disappear at any time, without notice.
 >
 > **Unofficial and unsupported.** Its answers come from a language model and **may be wrong**, even when they sound confident. The slides, the assigned readings and the lectures are the reference; the syllabus defines the exam. The kinds of exercise it proposes do not reflect the structure or content of the exam.
 >
-> Only Claude Code and Codex are supported. Other tools may work, but you are on your own.
+> Only the command-line Claude Code and Codex CLI are supported. The web and mobile chat apps (claude.ai, ChatGPT) cannot install it. Other tools may work, but you are on your own.
 
 ## Install
 
-Paste this prompt into Claude Code or Codex. The tool will ask permission to run `git` and write outside your working folder: allow it.
+Open Claude Code or Codex CLI in a terminal and paste this prompt. The tool will ask permission to run `git` and write outside your working folder: allow it.
 
 ```text
 Install the AOS Tutor skill (Advanced Operating Systems, Politecnico di Milano).
